@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+# TODO: update with your domain
+Sitemap: https://www.example.com/sitemap.xml

@@ -1,0 +1,148 @@
+@import 'tailwindcss';
+
+/* ==========================================================================
+   DESIGN TOKENS
+   Palette: off-white, charcoal, warm gray, muted gold, natural tones.
+   Change colours here and every Tailwind utility (bg-ivory, text-gold...) updates.
+   ========================================================================== */
+@theme {
+  --color-ivory: #f4f1ea;
+  --color-bone: #ebe6dc;
+  --color-sand: #d9d1c3;
+  --color-stone: #a39b8d;
+  --color-warm: #6f685e;
+  --color-charcoal: #1c1b19;
+  --color-ink: #121110;
+  --color-gold: #b89b5e;
+  --color-gold-soft: #d4c194;
+  --color-moss: #6f7660;
+
+  --font-serif: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --ease-arch: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: auto; /* Lenis handles smooth scrolling */
+  }
+  body {
+    @apply bg-ivory text-charcoal font-sans;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-ivory);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+  img {
+    max-width: 100%;
+    display: block;
+  }
+}
+
+/* Lenis recommended styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Reusable component classes (Tailwind v4 @utility so they work with variants and !important) */
+@utility container-x {
+  @apply mx-auto w-full max-w-360 px-5 sm:px-8 lg:px-14;
+}
+@utility eyebrow {
+  @apply font-sans text-[0.7rem] font-medium tracking-[0.32em] uppercase;
+}
+@utility display {
+  @apply font-serif font-light leading-[0.95] tracking-[-0.02em];
+}
+@utility btn {
+  @apply relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full px-7 py-4 text-[0.78rem] font-medium tracking-[0.18em] uppercase transition-colors duration-500;
+}
+@utility btn-solid {
+  @apply btn bg-charcoal text-ivory hover:bg-gold;
+}
+@utility btn-ghost {
+  @apply btn border border-current hover:border-charcoal hover:bg-charcoal hover:text-ivory;
+}
+@utility btn-light {
+  @apply btn bg-ivory text-charcoal hover:bg-gold hover:text-ivory;
+}
+@utility placeholder-badge {
+  @apply inline-flex items-center rounded-full border border-gold/60 bg-ivory/80 px-2.5 py-1 text-[0.6rem] font-semibold tracking-[0.2em] text-gold uppercase backdrop-blur;
+}
+
+/* Masked line used for text reveals: words slide up from behind this mask */
+.reveal-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.reveal-mask > span {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Film grain overlay for a cinematic finish (very light, static) */
+.grain::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Custom cursor: only on devices with a fine pointer */
+@media (hover: hover) and (pointer: fine) {
+  .has-custom-cursor,
+  .has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* Respect reduced motion everywhere */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+.marker-pulse {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: pulse-ring 2.4s var(--ease-arch) infinite;
+}
+
+@keyframes scrollcue {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
