@@ -1,12 +1,9 @@
 /**
- * CONTACT: form + WhatsApp/email CTAs + placeholder studio details.
+ * CONTACT: form + WhatsApp/phone/Instagram CTAs + studio details.
  *
  * Form submission:
- *  - If VITE_FORM_ENDPOINT is set, the form POSTs JSON to it
- *    (Formspree, Getform, Basin, or your own serverless function).
- *  - Otherwise it runs in DEMO MODE and clearly says nothing was sent.
- *
- * Contact details live in src/config/site.js (all placeholders for now).
+ *  - If VITE_FORM_ENDPOINT is set, the form POSTs JSON to it.
+ *  - Otherwise it composes a pre-filled WhatsApp enquiry to the studio number.
  */
 import { useState } from 'react'
 import { site } from '../config/site'
@@ -29,7 +26,7 @@ function validate(v) {
 export default function Contact() {
   const [values, setValues] = useState(initial)
   const [errors, setErrors] = useState({})
-  const [status, setStatus] = useState({ state: 'idle', msg: '' })
+  const [status, setStatus] = useState({ state: 'idle', msg: '', waUrl: '' })
 
   const onChange = (e) => {
     const { name, value } = e.target
@@ -47,13 +44,25 @@ export default function Contact() {
       return
     }
     if (!site.formEndpoint) {
+      const lines = [
+        `Hello ${site.name},`,
+        `Name: ${values.name.trim()}`,
+        `Email: ${values.email.trim()}`,
+        values.phone.trim() ? `Phone: ${values.phone.trim()}` : '',
+        `Project Type: ${values.projectType}`,
+        `Message: ${values.message.trim()}`,
+      ].filter(Boolean)
+      const waUrl = `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`
+      window.open(waUrl, '_blank', 'noopener,noreferrer')
+      setValues(initial)
       setStatus({
-        state: 'demo',
-        msg: 'Demo mode: the form is not connected yet, so this message was NOT sent. Add VITE_FORM_ENDPOINT to enable it (see docs/DEPLOY.md).',
+        state: 'sent',
+        msg: 'Your enquiry is ready in WhatsApp. You can also call us directly.',
+        waUrl,
       })
       return
     }
-    setStatus({ state: 'sending', msg: 'Sending…' })
+    setStatus({ state: 'sending', msg: 'Sending…', waUrl: '' })
     try {
       const { company: _hp, ...payload } = values
       const res = await fetch(site.formEndpoint, {
@@ -63,39 +72,78 @@ export default function Contact() {
       })
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       setValues(initial)
-      setStatus({ state: 'sent', msg: 'Thank you. Your message has been sent and the studio will get back to you soon.' })
+      setStatus({ state: 'sent', msg: 'Thank you. Your message has been sent and the studio will get back to you soon.', waUrl: '' })
     } catch {
-      setStatus({ state: 'error', msg: 'Sorry, something went wrong. Please try again, or reach us on WhatsApp or email.' })
+      setStatus({ state: 'error', msg: 'Sorry, something went wrong. Please try again, or reach us on WhatsApp or phone.', waUrl: '' })
     }
   }
 
   const waText = encodeURIComponent(`Hello ${site.name}, I would like to discuss a project.`)
   const waHref = site.contact.whatsapp ? `https://wa.me/${site.contact.whatsapp}?text=${waText}` : null
+  const telHref = site.contact.phone ? `tel:${site.contact.phone}` : null
   const mailHref = site.contact.email ? `mailto:${site.contact.email}?subject=${encodeURIComponent('Project enquiry')}` : null
+  const instagram = site.socials.find((s) => s.label === 'Instagram' && s.url)
 
   return (
     <section id="contact" className="relative z-10 bg-bone py-28 md:py-40" aria-labelledby="contact-title">
       <div className="container-x grid gap-16 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <SectionHeading id="contact-title" index="08" eyebrow="Contact" title="Let's Create Something Meaningful" />
+          <SectionHeading id="contact-title" index="07" eyebrow="Contact" title="Let's Create Something Meaningful" />
           <p className="mt-8 max-w-md leading-relaxed text-warm">
             Tell us about your site, your plans and your timeline. Every project starts with a conversation.
           </p>
 
           <div className="mt-10 flex flex-wrap gap-3">
-            <CtaLink href={waHref} label="WhatsApp" missing="Add a WhatsApp number in src/config/site.js" icon={<WhatsAppIcon />} />
-            <CtaLink href={mailHref} label="Email us" missing="Add an email address in src/config/site.js" icon={<span aria-hidden="true">✉</span>} ghost />
+            {waHref && (
+              <a href={waHref} target="_blank" rel="noopener noreferrer" className="btn-solid">
+                <WhatsAppIcon />
+                WhatsApp
+              </a>
+            )}
+            {telHref && (
+              <a href={telHref} className="btn-ghost">
+                Call {site.contact.phoneDisplay}
+              </a>
+            )}
+            {mailHref && (
+              <a href={mailHref} className="btn-ghost">
+                <span aria-hidden="true">✉</span>
+                Email us
+              </a>
+            )}
           </div>
 
           <Reveal as="dl" className="mt-14 grid gap-8 text-sm sm:grid-cols-2">
-            <div data-reveal-item>
-              <dt className="eyebrow text-stone">Email</dt>
-              <dd className="mt-2">{site.contact.emailDisplay}</dd>
-            </div>
-            <div data-reveal-item>
-              <dt className="eyebrow text-stone">Phone / WhatsApp</dt>
-              <dd className="mt-2">{site.contact.phoneDisplay}</dd>
-            </div>
+            {site.contact.emailDisplay && (
+              <div data-reveal-item>
+                <dt className="eyebrow text-stone">Email</dt>
+                <dd className="mt-2">
+                  <a href={mailHref} className="hover:text-gold">
+                    {site.contact.emailDisplay}
+                  </a>
+                </dd>
+              </div>
+            )}
+            {site.contact.phoneDisplay && (
+              <div data-reveal-item>
+                <dt className="eyebrow text-stone">Phone / WhatsApp</dt>
+                <dd className="mt-2">
+                  <a href={telHref} className="transition-colors hover:text-gold">
+                    {site.contact.phoneDisplay}
+                  </a>
+                </dd>
+              </div>
+            )}
+            {instagram && (
+              <div data-reveal-item>
+                <dt className="eyebrow text-stone">Instagram</dt>
+                <dd className="mt-2">
+                  <a href={instagram.url} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-gold">
+                    @fensade_designstudio ↗
+                  </a>
+                </dd>
+              </div>
+            )}
             <div data-reveal-item>
               <dt className="eyebrow text-stone">Studio</dt>
               <dd className="mt-2">
@@ -132,9 +180,13 @@ export default function Contact() {
                 aria-describedby={errors.projectType ? 'e-projectType' : undefined}
                 className="mt-3 w-full appearance-none border-b border-charcoal/25 bg-transparent py-3 text-lg outline-none focus:border-gold"
               >
-                <option value="">Select…</option>
+                <option value="" className="bg-ivory text-charcoal">
+                  Select…
+                </option>
                 {projectTypes.map((t) => (
-                  <option key={t}>{t}</option>
+                  <option key={t} value={t} className="bg-ivory text-charcoal">
+                    {t}
+                  </option>
                 ))}
               </select>
               {errors.projectType && <p id="e-projectType" className="mt-2 text-sm text-[#9a3b2e]">{errors.projectType}</p>}
@@ -156,7 +208,12 @@ export default function Contact() {
               <span aria-hidden="true">→</span>
             </button>
             <p id="form-status" role="status" aria-live="polite" className={`max-w-sm text-sm ${status.state === 'error' ? 'text-[#9a3b2e]' : 'text-warm'}`}>
-              {status.msg}
+              {status.msg}{' '}
+              {status.waUrl && (
+                <a href={status.waUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-charcoal">
+                  Open WhatsApp ↗
+                </a>
+              )}
             </p>
           </div>
         </form>
@@ -188,25 +245,6 @@ function Field({ id, label, as = 'input', error, required, ...rest }) {
         </p>
       )}
     </div>
-  )
-}
-
-function CtaLink({ href, label, missing, icon, ghost }) {
-  const cls = ghost ? 'btn-ghost' : 'btn-solid'
-  if (href) {
-    return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
-        {icon}
-        {label}
-      </a>
-    )
-  }
-  return (
-    <span className={`${cls} cursor-not-allowed opacity-60`} aria-disabled="true" title={missing}>
-      {icon}
-      {label}
-      <span className="sr-only">: not configured yet. {missing}</span>
-    </span>
   )
 }
 

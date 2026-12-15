@@ -54,7 +54,7 @@ export function PageTransitionProvider({ children }) {
       <div
         ref={curtain}
         aria-hidden="true"
-        className="fixed inset-0 z-[80] hidden flex-col items-center justify-center bg-charcoal text-ivory"
+        className="fixed inset-0 z-[89] hidden flex-col items-center justify-center bg-charcoal text-ivory"
         style={{ clipPath: 'inset(100% 0% 0% 0%)' }}
       >
         <div data-mark className="flex flex-col items-center gap-4">

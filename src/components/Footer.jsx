@@ -1,4 +1,4 @@
-/** Footer: wordmark, locations, social placeholders, copyright. */
+/** Footer: wordmark, locations, social links, copyright. */
 import { site, navLinks } from '../config/site'
 import { usePageTransition } from './PageTransition'
 import Wordmark from './ui/Wordmark'
@@ -6,6 +6,7 @@ import Wordmark from './ui/Wordmark'
 export default function Footer() {
   const { go } = usePageTransition()
   const year = new Date().getFullYear()
+  const activeSocials = site.socials.filter((s) => Boolean(s.url))
 
   return (
     <footer className="relative z-10 bg-ink pt-24 pb-10 text-ivory" aria-label="Footer">
@@ -41,19 +42,20 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <p className="eyebrow mb-4 text-gold-soft">Follow</p>
-            <ul className="space-y-1 text-sm">
-              {site.socials.map((s) => (
+            <p className="eyebrow mb-4 text-gold-soft">Connect</p>
+            <ul className="space-y-2 text-sm">
+              {site.contact.phoneDisplay && (
+                <li>
+                  <a href={`tel:${site.contact.phone}`} className="text-sand transition-colors hover:text-gold">
+                    {site.contact.phoneDisplay}
+                  </a>
+                </li>
+              )}
+              {activeSocials.map((s) => (
                 <li key={s.label}>
-                  {s.url ? (
-                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-sand hover:text-gold">
-                      {s.label} ↗
-                    </a>
-                  ) : (
-                    <span className="text-stone" title="Add the profile URL in src/config/site.js">
-                      {s.label} <span className="text-xs">(placeholder)</span>
-                    </span>
-                  )}
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-sand transition-colors hover:text-gold">
+                    {s.label} ↗
+                  </a>
                 </li>
               ))}
             </ul>

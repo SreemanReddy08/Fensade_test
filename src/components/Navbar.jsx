@@ -17,6 +17,7 @@ export default function Navbar() {
   const bar = useRef(null)
   const menu = useRef(null)
   const toggleBtn = useRef(null)
+  const wasOpen = useRef(false)
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('home')
@@ -61,6 +62,7 @@ export default function Navbar() {
   useEffect(() => {
     const el = menu.current
     if (open) {
+      wasOpen.current = true
       stop()
       gsap.to(bar.current, { yPercent: 0, duration: 0.3, overwrite: 'auto' })
       gsap.set(el, { display: 'flex' })
@@ -71,6 +73,8 @@ export default function Navbar() {
       window.addEventListener('keydown', onKey)
       return () => window.removeEventListener('keydown', onKey)
     }
+    if (!wasOpen.current) return undefined
+    wasOpen.current = false
     start()
     if (el.style.display === 'flex') {
       gsap.to(el, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.6, ease: 'expo.inOut', onComplete: () => gsap.set(el, { display: 'none' }) })

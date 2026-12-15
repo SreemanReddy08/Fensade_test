@@ -2,9 +2,7 @@
  * ============================================================================
  *  SITE CONFIG: the single place for studio details.
  * ============================================================================
- *  Everything marked PLACEHOLDER must be replaced with real information
- *  before the site goes live. Nothing here is a real phone number, email,
- *  address or social account. Empty strings hide the related UI gracefully.
+ *  Empty strings hide the related UI gracefully.
  * ============================================================================
  */
 
@@ -20,29 +18,23 @@ export const site = {
   region: 'Telangana, India',
 
   contact: {
-    // PLACEHOLDER: replace with the studio's real email, e.g. 'studio@yourdomain.com'
     email: '',
-    emailDisplay: 'studio@your-domain.com (placeholder)',
+    emailDisplay: '',
 
-    // PLACEHOLDER: digits only with country code, e.g. '91XXXXXXXXXX'.
-    // Leave empty until you have a real WhatsApp business number.
-    whatsapp: '',
-    phoneDisplay: '+91 XXXXX XXXXX (placeholder)',
+    // Digits only with country code for WhatsApp link
+    whatsapp: '919866999002',
+    phone: '+919866999002',
+    phoneDisplay: '+91 98669 99002',
 
-    // PLACEHOLDER: studio address lines
-    address: ['Studio address (placeholder)', 'Hyderabad, Telangana'],
-    hours: 'Mon to Sat, 10:00 to 18:30 (placeholder)',
+    address: ['Hyderabad, Telangana'],
+    hours: 'Mon – Sat, 10:00 – 18:30',
   },
 
-  // PLACEHOLDER: add real profile URLs. Empty url = shown as "coming soon".
   socials: [
-    { label: 'Instagram', url: '' },
-    { label: 'LinkedIn', url: '' },
-    { label: 'Behance', url: '' },
-    { label: 'Pinterest', url: '' },
+    { label: 'Instagram', url: 'https://www.instagram.com/fensade_designstudio?cnvx=MTFrczFpOHV5M2dvYw==' },
   ],
 
-  // Optional form endpoint (see .env.example). Empty = demo mode.
+  // Optional form endpoint (see .env.example).
   formEndpoint: import.meta.env.VITE_FORM_ENDPOINT || '',
 }
 

@@ -64,7 +64,7 @@ export default function ArchitectureScene({ tier = 'high', breakpoint = 'desktop
         scene.background = new THREE.Color('#ece6dc')
         scene.fog = new THREE.Fog('#ece6dc', 45, 130)
       }}
-      aria-label="Interactive 3D model of a placeholder modern villa"
+      aria-label="Interactive 3D architectural model"
       role="img"
     >
       {/* Drop resolution automatically if the frame rate falls */}

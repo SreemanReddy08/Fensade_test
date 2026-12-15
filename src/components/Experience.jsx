@@ -141,7 +141,7 @@ export default function Experience() {
   return (
     <div id="experience" ref={wrapper} className="relative">
       {/* ── Sticky 3D stage ─────────────────────────────────────────────── */}
-      <div ref={stage} className="sticky top-0 z-0 h-[100svh] w-full overflow-hidden bg-bone">
+      <div ref={stage} className="sticky top-0 z-0 h-svh w-full overflow-hidden bg-bone">
         {use3D ? (
           <Suspense fallback={<SceneFallback index={0} />}>
             <ArchitectureScene tier={optIn && tier === 'low' ? 'mid' : tier} breakpoint={breakpoint} reducedMotion={reducedMotion} active={visible} debug={debug} />
@@ -153,13 +153,12 @@ export default function Experience() {
         {/* Legibility gradients (pointer-events none so the canvas stays interactive in debug) */}
         {!debug && (
           <>
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ivory/85 via-ivory/30 to-transparent md:from-ivory/75 md:via-ivory/10" />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ivory/70 to-transparent" />
+            <div className="pointer-events-none absolute inset-0 bg-linear-to-r from-ivory/85 via-ivory/35 to-transparent md:from-ivory/80 md:via-ivory/20" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-ivory/70 to-transparent" />
             {/* Mobile: stronger bottom fade so the hero copy reads cleanly over the model */}
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[60%] bg-gradient-to-t from-ivory via-ivory/75 to-transparent md:hidden" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[78%] bg-linear-to-t from-ivory via-ivory/85 to-transparent md:hidden" />
             <div data-stage-fade className="pointer-events-none absolute inset-0 bg-ivory opacity-0" />
             <SceneRail index={sceneIndex} />
-            <p className="placeholder-badge absolute right-5 bottom-5 sm:right-8 sm:bottom-8">Placeholder 3D model</p>
           </>
         )}
       </div>
@@ -192,7 +191,7 @@ export default function Experience() {
 /** Vertical progress rail listing the walkthrough scenes. */
 function SceneRail({ index }) {
   return (
-    <ol aria-hidden="true" className="absolute top-1/2 right-5 hidden -translate-y-1/2 flex-col gap-4 md:flex lg:right-10">
+    <ol aria-hidden="true" className="pointer-events-none absolute top-1/2 right-5 hidden -translate-y-1/2 flex-col gap-4 md:flex lg:right-10">
       {journeyScenes.map((s, i) => {
         const on = index === i + 1
         return (

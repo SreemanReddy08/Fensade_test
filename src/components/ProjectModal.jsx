@@ -82,12 +82,11 @@ export default function ProjectModal({ project, onClose }) {
       <div className="container-x grid gap-12 pb-24 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <div data-m-hero className="relative aspect-[4/5] overflow-hidden bg-sand md:aspect-[4/3]">
-            <img src={p.cover} alt={`${p.title}: placeholder image`} width="1600" height="2000" className="h-full w-full object-cover" />
-            {p.placeholder && <span className="placeholder-badge absolute top-4 left-4">Sample project · placeholder</span>}
+            <img src={p.cover} alt={p.title} width="1600" height="2000" className="h-full w-full object-cover" />
           </div>
           <div className="mt-6 grid grid-cols-2 gap-6">
-            {p.gallery.slice(1).map((src) => (
-              <img key={src} data-m-item src={src} alt="" width="1600" height="2000" loading="lazy" className="aspect-[4/5] w-full bg-sand object-cover" />
+            {p.gallery.slice(1).map((src, i) => (
+              <img key={`${src}-${i}`} data-m-item src={src} alt="" width="1600" height="2000" loading="lazy" className="aspect-[4/5] w-full bg-sand object-cover" />
             ))}
           </div>
         </div>
@@ -103,12 +102,14 @@ export default function ProjectModal({ project, onClose }) {
               ['Category', p.category],
               ['Area', p.area],
               ['Status', p.status],
-            ].map(([k, v]) => (
-              <div key={k}>
-                <dt className="eyebrow text-stone">{k}</dt>
-                <dd className="mt-2 text-charcoal">{v}</dd>
-              </div>
-            ))}
+            ]
+              .filter(([, v]) => Boolean(v))
+              .map(([k, v]) => (
+                <div key={k}>
+                  <dt className="eyebrow text-stone">{k}</dt>
+                  <dd className="mt-2 text-charcoal">{v}</dd>
+                </div>
+              ))}
           </dl>
           <p data-m-item className="mt-8 text-lg leading-relaxed text-warm">
             {p.summary}
@@ -121,18 +122,13 @@ export default function ProjectModal({ project, onClose }) {
               </li>
             ))}
           </ul>
-          {p.placeholder && (
-            <p data-m-item className="mt-8 rounded-sm border border-gold/40 bg-bone p-4 text-xs leading-relaxed text-warm">
-              This is a sample placeholder, not a completed Fensade Design Studio project. Edit it in <code>src/data/projects.js</code>.
-            </p>
-          )}
           <button
             data-m-item
             type="button"
             className="btn-solid mt-10"
             onClick={() => {
               onClose()
-              setTimeout(() => go('#contact', 'Contact'), 700)
+              setTimeout(() => go('#contact', 'Contact'), 850)
             }}
           >
             Discuss a similar project

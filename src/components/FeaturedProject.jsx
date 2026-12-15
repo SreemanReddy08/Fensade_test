@@ -81,9 +81,9 @@ export default function FeaturedProject() {
           <SectionHeading id="featured-title" index="03" eyebrow={fp.subtitle} title={fp.title} light />
           <p className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-xs tracking-[0.2em] text-stone uppercase">
             <span>{fp.location}</span>
-            <span>{fp.year}</span>
-            <span>{fp.area}</span>
-            {fp.placeholder && <span className="text-gold">Placeholder content</span>}
+            {fp.year && <span>{fp.year}</span>}
+            {fp.area && <span>{fp.area}</span>}
+            {fp.status && <span>{fp.status}</span>}
           </p>
         </div>
         <div className="container-x grid gap-10 py-16 md:min-h-0 md:flex-1 md:grid-cols-12 md:items-center md:py-6">
@@ -108,8 +108,7 @@ export default function FeaturedProject() {
               </Stage>
               <Stage name="detail">
                 <div data-clip className="relative h-full min-h-[50vh] overflow-hidden rounded-sm md:min-h-0">
-                  <img src="/images/projects/teak-apartment.svg" alt="Placeholder interior detail render" width="1600" height="2000" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
-                  <span className="placeholder-badge absolute top-4 left-4">Placeholder render</span>
+                  <img src="/images/projects/teak-apartment.svg" alt="Interior detail render" width="1600" height="2000" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
                 </div>
               </Stage>
             </div>
@@ -148,7 +147,7 @@ const draw = { 'data-draw': true, pathLength: 1, strokeDasharray: 1, fill: 'none
 /** Simplified placeholder floor plan, drawn with SVG strokes. */
 function FloorPlan() {
   return (
-    <svg viewBox="0 0 800 560" className="h-full w-full" role="img" aria-label="Placeholder floor plan drawing">
+    <svg viewBox="0 0 800 560" className="h-full w-full" role="img" aria-label="Floor plan drawing">
       <g stroke="#f4f1ea" strokeWidth="2.5">
         <rect x="60" y="60" width="560" height="300" {...draw} />
         <path d="M300 60 V200 M300 250 V360" {...draw} />
@@ -177,7 +176,6 @@ function FloorPlan() {
         <text data-label x="640" y="260">STUDY</text>
         <text data-label x="480" y="462">POOL</text>
         <text data-label x="110" y="390">GARDEN</text>
-        <text data-label x="300" y="20" fill="#a39b8d">PLACEHOLDER PLAN · NOT TO SCALE</text>
         <text data-label x="733" y="14">N</text>
       </g>
     </svg>
@@ -187,7 +185,7 @@ function FloorPlan() {
 /** Simplified placeholder elevation. */
 function Elevation() {
   return (
-    <svg viewBox="0 0 800 560" className="h-full w-full" role="img" aria-label="Placeholder elevation drawing">
+    <svg viewBox="0 0 800 560" className="h-full w-full" role="img" aria-label="South elevation drawing">
       <g data-fill>
         <rect x="140" y="300" width="420" height="140" fill="#3b4246" opacity="0.6" />
         <rect x="260" y="170" width="460" height="110" fill="#8f6a45" opacity="0.55" />
@@ -212,7 +210,7 @@ function Elevation() {
         <path d="M60 440 v-34 m0 0 a6 6 0 1 0 0.1 0" {...draw} />
       </g>
       <g fill="#d9d1c3" fontFamily="Manrope, sans-serif" fontSize="12" letterSpacing="3">
-        <text data-fill x="300" y="500">SOUTH ELEVATION · PLACEHOLDER</text>
+        <text data-fill x="300" y="500">SOUTH ELEVATION</text>
       </g>
     </svg>
   )

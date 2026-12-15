@@ -34,7 +34,7 @@ export default function Projects() {
           duration: 1.2,
           ease: 'expo.out',
           stagger: 0.08,
-          scrollTrigger: { trigger: grid.current, start: 'top 85%', once: true },
+          scrollTrigger: { trigger: grid.current, start: 'top 92%', once: true },
         },
       )
       ScrollTrigger.refresh()
@@ -62,7 +62,7 @@ export default function Projects() {
             index="02"
             eyebrow="Selected work"
             title="Projects"
-            intro="Sample placeholder projects showing how the portfolio will look. Replace them with Fensade Design Studio's real work in src/data/projects.js."
+            intro="A curated body of residential, villa, interior, and commercial concepts shaped by climate, proportion, and craft."
           />
           <div role="group" aria-label="Filter projects by category" className="flex flex-wrap gap-2">
             {categories.map((c) => (
@@ -121,7 +121,6 @@ function ProjectCard({ project: p, onOpen }) {
           className="h-full w-full object-cover transition-transform duration-[1.4s] ease-[var(--ease-arch)] group-hover:scale-[1.06] group-focus-visible:scale-[1.06]"
         />
         <div className="absolute inset-0 bg-charcoal/0 transition-colors duration-700 group-hover:bg-charcoal/25" />
-        {p.placeholder && <span className="placeholder-badge absolute top-4 left-4">Sample</span>}
         <span className="absolute right-4 bottom-4 flex h-12 w-12 translate-y-4 items-center justify-center rounded-full bg-ivory text-charcoal opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
           ↗
         </span>
@@ -133,7 +132,7 @@ function ProjectCard({ project: p, onOpen }) {
         </div>
         <div className="text-right text-[0.68rem] tracking-[0.18em] text-stone uppercase">
           <p>{p.category}</p>
-          <p className="mt-1">{p.year}</p>
+          <p className="mt-1">{p.year || p.status}</p>
         </div>
       </div>
     </button>

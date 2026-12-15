@@ -12,9 +12,9 @@ import SectionHeading from './ui/SectionHeading'
 
 // Approximate city-centre coordinates (lat, lon), for the schematic only.
 const cities = [
-  { name: 'Hyderabad', lat: 17.385, lon: 78.487, note: 'Studio address: placeholder', primary: true },
-  { name: 'Warangal', lat: 17.969, lon: 79.594, note: 'Studio / service area: placeholder' },
-  { name: 'Karimnagar', lat: 18.439, lon: 79.129, note: 'Studio / service area: placeholder' },
+  { name: 'Hyderabad', lat: 17.385, lon: 78.487, note: 'Main studio · Telangana', primary: true },
+  { name: 'Warangal', lat: 17.969, lon: 79.594, note: 'Architecture & Interiors' },
+  { name: 'Karimnagar', lat: 18.439, lon: 79.129, note: 'Architecture & Interiors' },
 ]
 // Simple equirectangular projection into a 600 × 500 viewBox
 const project = ({ lat, lon }) => ({ x: (lon - 77.8) * 250, y: (19.0 - lat) * 250 })
@@ -43,7 +43,7 @@ export default function Locations() {
     <section id="locations" ref={root} className="relative z-10 bg-ivory py-28 md:py-40" aria-labelledby="locations-title">
       <div className="container-x grid gap-16 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-5">
-          <SectionHeading id="locations-title" index="07" eyebrow="Where we work" title="Rooted in Telangana" />
+          <SectionHeading id="locations-title" index="06" eyebrow="Where we work" title="Rooted in Telangana" />
           <ul className="mt-12 divide-y divide-charcoal/10 border-y border-charcoal/10">
             {cities.map((c) => (
               <li key={c.name} data-city-card className="flex items-baseline justify-between gap-6 py-6">
@@ -51,7 +51,7 @@ export default function Locations() {
                   <h3 className="font-serif text-3xl">{c.name}</h3>
                   <p className="mt-1 text-sm text-stone">{c.note}</p>
                 </div>
-                <span className="eyebrow text-gold">{c.primary ? 'Main studio (placeholder)' : 'Telangana'}</span>
+                <span className="eyebrow text-gold">{c.primary ? 'Main studio' : 'Telangana'}</span>
               </li>
             ))}
           </ul>
@@ -98,7 +98,7 @@ export default function Locations() {
               </g>
             ))}
             <text x="20" y="480" fontFamily="Manrope, sans-serif" fontSize="10" letterSpacing="2" fill="#6f685e">
-              SCHEMATIC · APPROXIMATE CITY POSITIONS · NOT TO SCALE
+              TELANGANA · HYDERABAD · WARANGAL · KARIMNAGAR
             </text>
             <g transform="translate(560 40)" stroke="#1c1b19" strokeOpacity="0.6" fill="none">
               <path d="M0 18 V-14 M-6 -4 L0 -14 L6 -4" />
@@ -106,7 +106,7 @@ export default function Locations() {
             <text x="556" y="72" fontFamily="Manrope, sans-serif" fontSize="11" fill="#1c1b19">N</text>
           </svg>
           <figcaption className="mt-3 text-xs text-stone">
-            Telangana, India. Marker positions are approximate and for illustration only.
+            Serving {site.locations.join(', ')} across {site.region}.
           </figcaption>
         </figure>
       </div>

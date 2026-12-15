@@ -16,7 +16,7 @@ export default function SceneFallback({ index = 0, onLoad3D }) {
         <img
           key={k.id}
           src={`/images/scenes/${k.id}.jpg`}
-          alt={i === 0 ? 'Rendered view of a placeholder modern villa' : ''}
+          alt={i === 0 ? 'Architectural render of a modern villa' : ''}
           aria-hidden={i === 0 ? undefined : true}
           width="1920"
           height="1080"

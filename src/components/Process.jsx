@@ -37,7 +37,7 @@ export default function Process() {
         <div className="lg:sticky lg:top-32 lg:col-span-5 lg:self-start">
           <SectionHeading
             id="process-title"
-            index="05"
+            index="04"
             eyebrow="How we work"
             title="A clear, collaborative process"
             intro="Seven stages that take a project from first conversation to finished space, with you involved at every step."

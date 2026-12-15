@@ -17,7 +17,7 @@ export default function Services() {
     () => {
       const mm = gsap.matchMedia()
       mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
-        const distance = () => track.current.scrollWidth - window.innerWidth + 80
+        const distance = () => Math.max(0, track.current.scrollWidth - window.innerWidth + 80)
         gsap.to(track.current, {
           x: () => -distance(),
           ease: 'none',
@@ -43,17 +43,17 @@ export default function Services() {
 
   return (
     <section id="services" ref={root} className="relative z-10 overflow-hidden bg-ivory" aria-labelledby="services-title">
-      <div data-pin className="flex flex-col justify-center py-28 lg:h-screen lg:py-0">
-        <div className="container-x mb-14 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          <SectionHeading id="services-title" index="04" eyebrow="What we do" title="Services" />
+      <div data-pin className="flex flex-col justify-center py-28 lg:min-h-screen lg:py-16">
+        <div className="container-x mb-12 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+          <SectionHeading id="services-title" index="03" eyebrow="What we do" title="Services" />
           <p className="max-w-sm text-warm">
             From the first site visit to the last light fitting, one studio across architecture, interiors and landscape.
           </p>
         </div>
-        <ul ref={track} className="container-x grid gap-5 sm:grid-cols-2 lg:flex lg:w-max lg:max-w-none lg:gap-6 lg:pr-[10vw]">
+        <ul ref={track} className="container-x grid gap-5 sm:grid-cols-2 lg:mx-0 lg:flex lg:w-max lg:max-w-none lg:gap-6 lg:pr-[10vw] lg:pl-[max(3.5rem,calc((100vw-90rem)/2+3.5rem))]">
           {services.map((s, i) => (
             <li key={s.id} data-service className="lg:w-[min(26vw,380px)]">
-              <article tabIndex={0} className="group relative flex h-full min-h-[340px] flex-col justify-between overflow-hidden border border-charcoal/10 bg-bone p-8 transition-colors duration-700 hover:bg-charcoal hover:text-ivory focus-visible:bg-charcoal focus-visible:text-ivory lg:min-h-[52vh]">
+              <article tabIndex={0} className="group relative flex h-full min-h-[340px] flex-col justify-between overflow-hidden border border-charcoal/10 bg-bone p-8 transition-colors duration-700 hover:bg-charcoal hover:text-ivory focus-visible:bg-charcoal focus-visible:text-ivory lg:min-h-[46vh]">
                 <div className="flex items-start justify-between">
                   <ServiceIcon name={s.icon} className="h-10 w-10 text-gold transition-transform duration-700 group-hover:scale-110 group-hover:rotate-[-6deg]" />
                   <span className="text-xs tracking-widest text-stone">{String(i + 1).padStart(2, '0')}</span>

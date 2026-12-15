@@ -1,8 +1,6 @@
 /**
  * ABOUT: split layout: image with clip reveal + parallax on one side,
  * studio philosophy and principles on the other.
- * All copy is editable placeholder text. Replace the image at
- * /public/images/about/ with a studio or portrait photo.
  */
 import { useRef } from 'react'
 import { gsap, useGSAP, prefersReducedMotion } from '../lib/gsap'
@@ -17,13 +15,6 @@ const principles = [
   { title: 'Material sensitivity', body: 'Honest, durable materials chosen for touch, climate and how they weather over time.' },
   { title: 'Modern architectural language', body: 'Calm, contemporary forms with strong proportions and nothing superfluous.' },
   { title: 'Attention to interior details', body: 'Joinery, lighting and finishes designed together with the architecture.' },
-]
-
-// PLACEHOLDER figures: replace with real numbers or delete the block.
-const stats = [
-  { value: '00', label: 'Projects (placeholder)' },
-  { value: '00', label: 'Years of practice (placeholder)' },
-  { value: '3', label: 'Cities served' },
 ]
 
 export default function About() {
@@ -50,9 +41,8 @@ export default function About() {
     <section id="about" ref={root} className="relative z-10 bg-ivory py-28 md:py-40" aria-labelledby="about-title">
       <div className="container-x grid gap-16 lg:grid-cols-12 lg:gap-20">
         <div className="relative lg:col-span-5">
-          <div data-frame className="absolute -top-6 -left-6 h-[70%] w-[70%] border border-gold/50" aria-hidden="true" />
-          <ImageReveal src="/images/about/studio-placeholder.svg" alt="Placeholder for a photo of the studio or of Anuroop Reddy" width={1600} height={2000} />
-          <p className="mt-4 text-xs tracking-wide text-stone">Placeholder image: replace with a studio or portrait photograph.</p>
+          <div data-frame className="absolute -top-4 -left-3 h-[70%] w-[70%] border border-gold/50 sm:-top-6 sm:-left-6" aria-hidden="true" />
+          <ImageReveal src="/images/about/studio-placeholder.svg" alt="Fensade Design Studio architectural interior" width={1600} height={2000} />
         </div>
 
         <div className="lg:col-span-7 lg:pt-10">
@@ -64,8 +54,8 @@ export default function About() {
               across Hyderabad, Warangal and Karimnagar in Telangana.
             </p>
             <p data-reveal-item>
-              <em className="text-stone not-italic">[Editable placeholder]</em> We believe good spaces are quiet, generous and precise. They respond to their site and
-              climate, and they are shaped around the people who live and work in them.
+              We believe good spaces are quiet, generous and precise. They respond to their site and climate, and they are shaped around the people who live
+              and work in them.
             </p>
           </Reveal>
 
@@ -79,15 +69,6 @@ export default function About() {
               </li>
             ))}
           </ul>
-
-          <Reveal className="mt-14 grid grid-cols-3 gap-6">
-            {stats.map((s) => (
-              <div key={s.label} data-reveal-item>
-                <p className="display text-5xl md:text-6xl">{s.value}</p>
-                <p className="mt-2 text-[0.68rem] tracking-[0.18em] text-stone uppercase">{s.label}</p>
-              </div>
-            ))}
-          </Reveal>
 
           <p className="mt-12 font-serif text-xl italic text-charcoal">
             {site.founder}

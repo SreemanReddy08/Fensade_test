@@ -26,11 +26,7 @@ function rng(seed) {
   return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296)
 }
 
-const label = (t) => `
-  <g font-family="Helvetica, Arial, sans-serif" fill="#1c1b19" opacity="0.55">
-    <rect x="60" y="${H - 120}" width="560" height="56" fill="#f4f1ea" opacity="0.85"/>
-    <text x="84" y="${H - 83}" font-size="26" letter-spacing="4">PLACEHOLDER · ${t.toUpperCase()}</text>
-  </g>`
+const label = () => ''
 
 function building(r, variant) {
   const g = []

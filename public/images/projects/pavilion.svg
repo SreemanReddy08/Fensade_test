@@ -4,8 +4,4 @@
   <circle cx="813.9057559426874" cy="422.89569491520524" r="111.13769797142595" fill="#b89b5e" opacity="0.35"/>
   <rect x="0" y="1440" width="1600" height="560" fill="#cfc7b8"/><polygon points="200,920 800,1060 1400,880 1400,920 800,1100 200,960" fill="#1c1b19"/><rect x="260" y="980" width="12" height="460" fill="#8a6844"/><rect x="480" y="1000" width="12" height="440" fill="#8a6844"/><rect x="700" y="980" width="12" height="460" fill="#8a6844"/><rect x="920" y="1000" width="12" height="440" fill="#8a6844"/><rect x="1140" y="980" width="12" height="460" fill="#8a6844"/><rect x="1360" y="1000" width="12" height="440" fill="#8a6844"/><polygon points="200,1440 1400,1440 1250,1600 50,1600" fill="#000" opacity="0.12"/>
   
-  <g font-family="Helvetica, Arial, sans-serif" fill="#1c1b19" opacity="0.55">
-    <rect x="60" y="1880" width="560" height="56" fill="#f4f1ea" opacity="0.85"/>
-    <text x="84" y="1917" font-size="26" letter-spacing="4">PLACEHOLDER · CONCEPT SKETCH</text>
-  </g>
 </svg>
